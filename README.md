@@ -31,8 +31,8 @@ Progress, stars, the best score, the sound setting and the language are kept in
 
 ## Run it
 
-The language files are loaded with `fetch()`, which browsers block for
-`file://` pages, so serve the folder over HTTP:
+Open `index.html` in a browser (double-click works, no server needed), or
+serve the folder with any static web server:
 
 ```sh
 python3 -m http.server 8000
@@ -52,6 +52,8 @@ css/style.css     design tokens, buttons, top bar and the game's gm-* styles
 js/core.js        shared helpers: strings, DOM builder, storage, icons, sound,
                   routing, result modal, "how to play", level board
 js/binary.js      the game: levels and BinaryGame, plus the boot code
+js/i18n.js        generated bundle of i18n/*.json (loaded as a script, works from file://)
+tools/build_i18n.py  rebuilds js/i18n.js; --check fails if it is stale
 i18n/uz.json      Uzbek strings (default)
 i18n/ru.json      Russian strings
 i18n/en.json      English strings
@@ -71,3 +73,9 @@ Part of IT House (itfast.uz) games — <https://itfast.uz/games>.
 ## License
 
 [MIT](LICENSE) © 2026 Iqbolshoh
+
+## Editing the strings
+
+The strings live in `i18n/*.json` (the source of truth). After editing them,
+run `python3 tools/build_i18n.py` to regenerate `js/i18n.js`;
+`python3 tools/build_i18n.py --check` exits non-zero if the bundle is stale.

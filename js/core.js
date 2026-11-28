@@ -217,6 +217,8 @@
 
     function loadLang(lang) {
         if (cache[lang]) return Promise.resolve(cache[lang]);
+        // The bundled dictionaries (js/i18n.js) first: file:// pages cannot fetch().
+        if (window.ITF_I18N && window.ITF_I18N[lang]) return Promise.resolve(cache[lang] = window.ITF_I18N[lang]);
         return fetch('i18n/' + lang + '.json', { cache: 'no-cache' })
             .then(function (r) {
                 if (!r.ok) throw new Error('HTTP ' + r.status);

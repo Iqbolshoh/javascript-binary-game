@@ -1,5 +1,5 @@
 /*
- * Shared core of the itfast.uz games, trimmed to what the binary game uses:
+ * Shared core of JS Binary Game, taken from the itfast.uz games and trimmed:
  * strings (t), DOM builder (el), localStorage (store), lucide icons, stars,
  * Web Audio sound effects, the top bar (title, sound, fullscreen, language),
  * query-string level routing, the result modal, "how to play" and the level

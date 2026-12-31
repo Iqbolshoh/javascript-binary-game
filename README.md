@@ -12,7 +12,7 @@
 
 ▶️ **Play it live:** [itfast.uz/games/binary](https://itfast.uz/games/binary)
 
-![Building 30 from 16 + 8 + 4 + 2](./screenshots/correct.png)
+![Building 9 from 8 + 1: the sum equals the target](./screenshots/correct.png)
 
 ## 📑 Table of Contents
 
@@ -37,7 +37,7 @@
 - ⏱ **Timed rounds**: 60 seconds per level with a shrinking progress bar.
 - 🎚 **Eight levels**: 4, 5, 6, 7 and 8 bits, grouped into two stages, plus an endless rush on the last level.
 - ⭐ **Stars and records**: finish with 20+ / 8+ / under 8 seconds left for ⭐⭐⭐ / ⭐⭐ / ⭐; your best score is saved.
-- 🗣 **Three interface languages**: Uzbek (default), Russian and English, switched in the top bar.
+- 🗣 **Three interface languages**: Uzbek (default, in the new Latin alphabet with ö, ğ, ş, ç), Russian and English, switched in the top bar.
 - ⌨️ **Keyboard play**: keys `1`…`8` toggle bits from the right (`1` is the 1s bit).
 - 📱 **Works on phones**: the bit row fits a 390 px screen, big tap targets.
 - 🔒 **Private**: progress stays in the browser (`localStorage`); nothing is sent anywhere.

@@ -1,178 +1,190 @@
-# 🔢 Binary Code Game
+# 🔢 JS Binary Game
 
-A small browser game that teaches **how computers count in binary**. Switch bits on until their place values add up to the target number — before the clock runs out. Every correct answer shows the number in binary, decimal and hexadecimal at once.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES5-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen?style=flat-square)
+![No build step](https://img.shields.io/badge/build-not_needed-lightgrey?style=flat-square)
+![Languages](https://img.shields.io/badge/UI-UZ%20%7C%20RU%20%7C%20EN-blue?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-Plain **HTML, CSS and JavaScript** — no build step, no framework, no server.
+**JS Binary Game** teaches **binary numbers by playing**. A target number appears in big yellow digits and a row of bits sits under it, each one labelled with its value: 128, 64, 32, 16, 8, 4, 2, 1. **Switch bits on until they add up to the target.** The current value is shown in decimal and in hex while you play, the clock gives you 60 seconds, and every number you build scores a point. Eight levels go from 4 bits to 8 bits and end with an endless rush. It is plain **HTML, CSS and JavaScript**: no framework, no build step, no server code, and it even runs straight from disk.
 
-<p align="left">
-  <img src="https://img.shields.io/badge/HTML5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-%23F7DF1C.svg?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Levels-8-purple.svg?style=for-the-badge" alt="8 levels">
-  <img src="https://img.shields.io/badge/Languages-UZ%20%7C%20RU%20%7C%20EN-blue.svg?style=for-the-badge" alt="UZ, RU, EN">
-  <img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge" alt="MIT License">
-</p>
+▶️ **Play it live:** [itfast.uz/games/binary](https://itfast.uz/games/binary)
 
-## 📚 Table of Contents
+![Building 30 from 16 + 8 + 4 + 2](./screenshots/correct.png)
+
+## 📑 Table of Contents
 
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [How to Play](#-how-to-play)
-- [How Binary Works](#-how-binary-works)
-- [Levels](#-levels)
-- [Stars](#-stars)
-- [Getting Started](#️-getting-started)
-- [Links](#-links)
-- [Languages](#-languages)
+- [Binary in One Minute](#-binary-in-one-minute)
+- [Levels and Scoring](#-levels-and-scoring)
+- [Getting Started](#-getting-started)
+- [Addresses](#-addresses)
 - [Project Structure](#-project-structure)
+- [Tech Stack](#-tech-stack)
 - [Contributing](#-contributing)
 - [License](#-license)
 - [Connect with Me](#-connect-with-me)
 
-## 🚀 Features
+## ✨ Features
 
-- 💡 **Learn by doing** — each bit card shows its place value (1, 2, 4, 8, …); flip it between 0 and 1.
-- 🎯 **Live feedback** — the current value and its **hexadecimal** form update with every click.
-- ⏱ **60 seconds per level** with a progress bar, score and bit count on screen.
-- 🏆 **8 levels in two stages** — from 4 bits up to 8 bits, then an endless rush to beat your record.
-- ⭐ **1–3 stars** by time left, level unlocking and a best score.
-- ⌨️ **Keyboard play** — keys `1`–`8` flip the bits, counted from the right.
-- 🔊 Sound effects with a mute switch, fullscreen mode.
-- 🗣 **Uzbek, Russian and English** interface.
-- 🔒 **Private** — progress is kept in `localStorage`, nothing is sent anywhere.
+- 💡 **Flip bits to build numbers**: click a bit (or press its number key) to switch it between 0 and 1.
+- 🔁 **Decimal and hex side by side**: the current value is shown as a number and as `0x…`, so hex clicks too.
+- 🚨 **Instant feedback**: the current value turns red when you overshoot the target; hitting it scores a point and brings the next number.
+- ⏱ **Timed rounds**: 60 seconds per level with a shrinking progress bar.
+- 🎚 **Eight levels**: 4, 5, 6, 7 and 8 bits, grouped into two stages, plus an endless rush on the last level.
+- ⭐ **Stars and records**: finish with 20+ / 8+ / under 8 seconds left for ⭐⭐⭐ / ⭐⭐ / ⭐; your best score is saved.
+- 🗣 **Three interface languages**: Uzbek (default), Russian and English, switched in the top bar.
+- ⌨️ **Keyboard play**: keys `1`…`8` toggle bits from the right (`1` is the 1s bit).
+- 📱 **Works on phones**: the bit row fits a 390 px screen, big tap targets.
+- 🔒 **Private**: progress stays in the browser (`localStorage`); nothing is sent anywhere.
+- 🔊 **Extras**: Web Audio sound effects with a mute button, fullscreen mode, Back/Forward navigation between levels.
+- ⚡ **Zero dependencies**: open `index.html` and start counting.
 
-## 👀 Screenshots
+## 📸 Screenshots
 
-| Level board | Level 7 — building 222 with 8 bits |
+All screenshots come from real rounds played in the browser.
+
+| 🗂 Level board (Uzbek UI) | 🚦 Start of a level |
 | :---: | :---: |
-| ![Level board](./screenshots/levels.png) | ![Level 7](./screenshots/level-7.png) |
+| ![Level board](./screenshots/levels.png) | ![Start of level 1](./screenshots/start.png) |
+| 💡 **Flipping bits: halfway to the target** | 🔁 **Decimal and hex view (8 bits, English UI)** |
+| ![Flipping bits](./screenshots/flipping.png) | ![171 = 0xAB](./screenshots/hex-decimal.png) |
+| ✅ **Correct: the sum equals the target** | ❌ **Wrong: over the target, the value turns red** |
+| ![Correct answer](./screenshots/correct.png) | ![Over the target](./screenshots/wrong.png) |
+| ⭐ **Level complete** | ⏰ **Time's up** |
+| ![Level complete](./screenshots/level-complete.png) | ![Time is up](./screenshots/time-up.png) |
+| ♾️ **Endless rush result** | 🇷🇺 **Russian UI** |
+| ![Endless rush result](./screenshots/endless-result.png) | ![Russian level board](./screenshots/levels-ru.png) |
+| 🇬🇧 **English UI** | |
+| ![English level board](./screenshots/levels-en.png) | |
 
-| Level completed — three stars | Mobile |
-| :---: | :---: |
-| ![Result window](./screenshots/result.png) | <img src="./screenshots/mobile.png" alt="Mobile view" width="260"> |
+### 📱 Mobile (390 px)
+
+| Level board | Playing 8 bits | Level complete |
+| :---: | :---: | :---: |
+| <img src="./screenshots/mobile-levels.png" alt="Mobile: level board" width="240"> | <img src="./screenshots/mobile-play.png" alt="Mobile: playing" width="240"> | <img src="./screenshots/mobile-win.png" alt="Mobile: level complete" width="240"> |
 
 ## 🕹 How to Play
 
-1. Open the game and press **Continue** (or pick an unlocked level).
-2. The dark card shows the **number to build**.
-3. Click the bit cards (or press `1`–`8`) to switch bits on. Their values are added up as **Current value**.
-4. When the current value equals the target, you score a point and a new number appears.
-5. Find the required count of numbers within **60 seconds** to finish the level. **Clear** resets all bits.
+1. 🔀 Pick the interface language with **UZ / RU / EN** in the top bar.
+2. 📋 Choose a level, or press **Continue** to open the next one. The 60-second clock starts at once.
+3. 👀 Read the target number in the dark card.
+4. 💡 Switch bits on: each bit's value is written above it. Click or tap a bit, or press `1`…`8` on the keyboard.
+5. 🧮 Watch **Current value** and **hex** change. If the value turns red you went over; switch a bit off or press **Clear**.
+6. ✅ When the value equals the target you score a point and a new number appears.
+7. 🏁 Build all the numbers of the level before the time runs out. The result window offers **Next level**, **Try again** and **Lesson list**.
 
-## 🧮 How Binary Works
+## 🧠 Binary in One Minute
 
-Every bit is worth twice the bit to its right. A number is the sum of the bits that are switched on:
+Each bit is a power of two. A bit that is on adds its value; a bit that is off adds nothing.
 
-| 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 | = |
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| 1 | 1 | 0 | 1 | 1 | 1 | 1 | 0 | **222** |
+| 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 | Decimal | Hex |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 4 + 1 = **5** | `0x5` |
+| 0 | 0 | 0 | 1 | 1 | 1 | 1 | 0 | 16 + 8 + 4 + 2 = **30** | `0x1E` |
+| 1 | 0 | 1 | 0 | 1 | 0 | 1 | 1 | 128 + 32 + 8 + 2 + 1 = **171** | `0xAB` |
 
-`128 + 64 + 16 + 8 + 4 + 2 = 222` → binary `11011110`, hexadecimal `0xDE`.
+Tip: start from the biggest bit that still fits, then fill the rest with smaller ones.
 
-Tip: start from the **largest** bit that still fits, subtract it, and repeat.
+## 🎯 Levels and Scoring
 
-## 🏆 Levels
+| Level | Bits | Numbers to build | Largest target |
+| --- | --- | --- | --- |
+| 1 | 4 | 5 | 15 |
+| 2 | 4 | 8 | 15 |
+| 3 | 5 | 6 | 31 |
+| 4 | 5 | 10 | 31 |
+| 5 | 6 | 8 | 63 |
+| 6 | 7 | 8 | 127 |
+| 7 | 8 | 8 | 255 |
+| 8 | 8 | endless rush | 255 |
 
-| Stage | Level | Bits | Numbers to find |
-| --- | :-: | :-: | :-: |
-| 1 · 4–5 bit basics | 1 | 4 | 5 |
-| | 2 | 4 | 8 |
-| | 3 | 5 | 6 |
-| | 4 | 5 | 10 |
-| 2 · 6–8 bit master | 5 | 6 | 8 |
-| | 6 | 7 | 8 |
-| | 7 | 8 | 8 |
-| | 8 | 8 | endless rush — beat your record |
+| Rule | Value |
+| --- | --- |
+| Time | 60 seconds per level |
+| Score | one point per number built |
+| ⭐⭐⭐ / ⭐⭐ / ⭐ | level finished with 20+ / 8+ / less than 8 seconds left |
+| Unlocking | finishing a level opens the next one |
+| Stages | 1: 4–5 bit basics (levels 1–4), 2: 6–8 bit master (levels 5–8) |
+| Record | the best score of any round, shown on the level board |
 
-## ⭐ Stars
+## 🚀 Getting Started
 
-| Time left when the level is done | Stars |
-| --- | :-: |
-| 20 seconds or more | ⭐⭐⭐ |
-| 8–19 seconds | ⭐⭐ |
-| less than 8 seconds | ⭐ |
+Open `index.html` in a browser. It works straight from disk (`file://`).
 
-## 🛠️ Getting Started
+Or serve the folder with any static server:
 
-### 1️⃣ Clone the repository
-
-```bash
+```sh
 git clone https://github.com/Iqbolshoh/js-binary-game.git
 cd js-binary-game
-```
-
-### 2️⃣ Run it
-
-Open `index.html` in a browser — double-click works, no server needed.
-
-Or serve the folder with any static web server:
-
-```bash
 python3 -m http.server 8000
-# then open http://localhost:8000/
+# open http://127.0.0.1:8000/
 ```
 
-Any static host works the same way (GitHub Pages, Netlify, nginx, …). Fonts (Inter, JetBrains Mono) come from fonts.bunny.net and fall back to system fonts offline.
+It runs as is on GitHub Pages or any static host. The only external request is the optional font stylesheet (Inter, JetBrains Mono from fonts.bunny.net).
 
-## 🔗 Links
+`i18n/*.json` are the source of the interface strings. The bundle `js/i18n.js` is generated from them, so the page also works from `file://`, where `fetch()` is blocked:
+
+```sh
+python3 tools/build_i18n.py          # rebuild js/i18n.js after editing i18n/*.json
+python3 tools/build_i18n.py --check  # fail if the bundle is out of date
+```
+
+## 🔗 Addresses
 
 | Address | Opens |
 | --- | --- |
 | `index.html` | the level board |
-| `?level=8` (or `#8`) | level 8 directly |
-| `?lang=uz` / `ru` / `en` | the interface in that language (default `uz`, remembered) |
+| `?level=3` | level 3 straight away (`#3` and `?lesson=3` work too) |
+| `?lang=ru` | the interface in Russian (`uz`, `ru`, `en`) |
 
-## 🗣 Languages
+The browser's Back and Forward buttons move between the level board and levels.
 
-Uzbek (default), Russian and English — switch with the **UZ / RU / EN** buttons in the top bar.
-
-The strings live in `i18n/*.json` (the source of truth). `js/i18n.js` is generated from them so the game also works from `file://`:
-
-```bash
-python3 tools/build_i18n.py          # regenerate js/i18n.js after editing i18n/*.json
-python3 tools/build_i18n.py --check  # exits non-zero if the bundle is stale
-```
-
-## 📂 Project Structure
+## 🗂 Project Structure
 
 ```
 js-binary-game/
-├── index.html           # Page shell: top bar (exit link, title, language, sound, fullscreen)
+├── index.html        # top bar (exit, title, UZ/RU/EN, sound, fullscreen) + game stage
 ├── css/
-│   └── style.css        # Design tokens, buttons, top bar and the game's gm-* styles
+│   └── style.css     # colour tokens, top bar, level board, bits, result window
 ├── js/
-│   ├── core.js          # Shared helpers: strings, DOM builder, storage, icons, sound, routing, result modal, level board
-│   ├── binary.js        # The game: levels and BinaryGame, plus the boot code
-│   └── i18n.js          # Generated bundle of i18n/*.json
-├── i18n/
-│   ├── uz.json          # Uzbek strings (default)
-│   ├── ru.json          # Russian strings
-│   └── en.json          # English strings
+│   ├── core.js       # shared helpers: t(), el(), storage, icons, stars, sounds, modal, level board, routing
+│   ├── binary.js     # levels, bit row, targets, timer, scoring
+│   └── i18n.js       # generated from i18n/*.json
+├── i18n/             # uz.json, ru.json, en.json interface strings
 ├── tools/
-│   └── build_i18n.py    # Rebuilds js/i18n.js (--check verifies it)
-├── screenshots/         # Pictures used in this README
-├── LICENSE
-└── README.md
+│   └── build_i18n.py # bundles i18n/*.json into js/i18n.js
+└── screenshots/      # pictures used in this README
 ```
 
-Progress, stars, the best score, the sound setting and the language are kept in `localStorage` (keys prefixed `itf_games_`).
+Saved data (`localStorage`): `itf_games_binary_levels` (unlocked level, stars), `itf_games_binary_best`, `itf_games_last_level_binary`, `itf_games_sound_enabled`, `itf_games_lang`.
+
+## 🛠 Tech Stack
+
+- 🧱 **HTML5**: one page with a top bar and a live game stage.
+- 🎨 **CSS3**: custom properties, flexbox and grid, responsive layout for desktop and phones.
+- ⚙️ **Vanilla JavaScript**: no framework; bitwise operators for the game logic, Web Audio for sounds, the History API for routing, `localStorage` for progress.
+- 🖼 **SVG**: icons from [Lucide](https://lucide.dev) (ISC).
+- 🐍 **Python 3**: one small script that bundles the JSON strings.
+
+Part of the IT House games at [itfast.uz/games](https://itfast.uz/games).
 
 ## 🤝 Contributing
 
-Contributions are welcome! A few ideas:
+Ideas and fixes are welcome: a binary-to-decimal reverse mode, octal, two's complement, a two-player duel.
 
-- a reverse mode: read the bits, type the decimal number;
-- a hexadecimal level (build `0xA7`);
-- 16-bit levels for experts.
+1. 🍴 Fork the repository.
+2. 🌿 Create a branch: `git checkout -b feature/my-idea`.
+3. 🔧 After editing `i18n/*.json`, rebuild the bundle with `python3 tools/build_i18n.py`.
+4. 📬 Commit, push and open a pull request.
 
-1. Fork the repository.
-2. Create a branch: `git checkout -b feature/my-idea`.
-3. After editing `i18n/*.json`, run `python3 tools/build_i18n.py`.
-4. Commit, push and open a pull request.
+## 📄 License
 
-## 📜 License
-
-[MIT](LICENSE) © 2026 Iqbolshoh. Part of the IT House games at [itfast.uz/games](https://itfast.uz/games). Icons: [Lucide](https://lucide.dev) (ISC), inlined as SVG.
+MIT, see [LICENSE](LICENSE).
 
 ## 📬 Connect with Me
 

@@ -8,7 +8,7 @@
     "close": "Close",
     "level_n": "Level :n",
     "how": "How to play",
-    "how_binary_1": "Press \"Start game\" — you have 60 seconds",
+    "how_binary_1": "Pick a level — you have 60 seconds",
     "how_binary_2": "Switch bits on: each value is written above it",
     "how_binary_3": "When the sum equals the target, you score",
     "overall": "Overall progress",

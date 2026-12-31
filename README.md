@@ -57,8 +57,8 @@ All screenshots come from real rounds played in the browser.
 | ![Correct answer](./screenshots/correct.png) | ![Over the target](./screenshots/wrong.png) |
 | ⭐ **Level complete** | ⏰ **Time's up** |
 | ![Level complete](./screenshots/level-complete.png) | ![Time is up](./screenshots/time-up.png) |
-| ♾️ **Endless rush result** | 🇷🇺 **Russian UI** |
-| ![Endless rush result](./screenshots/endless-result.png) | ![Russian level board](./screenshots/levels-ru.png) |
+| 🏆 **New record in the endless rush** | 🇷🇺 **Russian UI** |
+| ![New record in the endless rush](./screenshots/endless-result.png) | ![Russian level board](./screenshots/levels-ru.png) |
 | 🇬🇧 **English UI** | |
 | ![English level board](./screenshots/levels-en.png) | |
 

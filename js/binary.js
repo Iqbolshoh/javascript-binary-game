@@ -80,6 +80,9 @@
         this.left = lv.time;
         this.totalTime = lv.time;
         this.end = Date.now() + this.left * 1000;
+        // toggle() saves a new best as soon as it is reached, so remember the
+        // record this round has to beat.
+        this.bestBefore = store.get('binary_best', 0);
 
         var top = el('div', { class: 'gm-play-head' }, [
             el('button', { type: 'button', class: 'gm-icon-btn', 'aria-label': t('back'), html: icon('list'), onclick: function () { Sound.play('click'); self.render(); } }),
@@ -235,7 +238,7 @@
     BinaryGame.prototype.over = function () {
         var self = this;
         this.stop();
-        var best = store.get('binary_best', 0);
+        var best = this.bestBefore || 0;
         var isEndless = BINARY_LEVELS[this.levelIndex].endless;
         var record = this.score > best;
         if (record) store.set('binary_best', this.score);
@@ -244,7 +247,7 @@
             top: '<div class="gm-result-stars gm-gold">' + icon(record ? 'trophy' : 'timer', 'gm-ic gm-ic-xl') + '</div>',
             kicker: t('level_n', { n: this.levelIndex + 1 }),
             title: record ? t('bin_new_best') : (isEndless ? t('bin_result', { score: this.score }) : t('bin_over')),
-            text: escapeHtml(isEndless ? t('bin_result', { score: this.score }) : t('bin_beat', { n: best })),
+            text: escapeHtml(record ? t('bin_result', { score: this.score }) : t('bin_beat', { n: best })),
             tone: isEndless && this.score > 5 ? 'win' : 'low',
             stats: [
                 [this.score, t('bin_score')],

@@ -1,5 +1,5 @@
 /*
- * Binary code game (itfast.uz/games/binary), standalone build.
+ * JS Binary Game: the itfast.uz/games/binary game as a standalone build.
  * Switch bits on until they add up to the target number: 8 levels of
  * 4 to 8 bits, 60 seconds each, the last one an endless rush.
  * Needs js/core.js (window.ITFGames).
